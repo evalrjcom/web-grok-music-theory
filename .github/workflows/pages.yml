@@ -23,6 +23,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # The lockfile was written with npm 10. npm 11 rejects it.
+      - run: npm install -g npm@10.9.9
       - run: npm ci
       - run: npm run build:pages
       - uses: actions/upload-pages-artifact@v3
@@ -36,5 +38,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Publish with GitHub Actions
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/pages" -f build_type=workflow
       - id: deployment
         uses: actions/deploy-pages@v4
