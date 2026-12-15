@@ -1,1 +1,0 @@
-import{c as e}from"./useSelector-BcTnCC3_.js";import{r as t}from"./index-SC6xfGrA.js";var n=e(),r=()=>(0,n.jsx)(t,{});export{r as component};
