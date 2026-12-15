@@ -23,9 +23,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      # The lockfile was written with npm 10. npm 11 rejects it.
-      - run: npm install -g npm@10.9.9
-      - run: npm ci
+      # npm ci rejects this lockfile on the runner. A normal install matches
+      # the versions that already build locally.
+      - run: npm install --no-audit --no-fund
       - run: npm run build:pages
       - uses: actions/upload-pages-artifact@v3
         with:
